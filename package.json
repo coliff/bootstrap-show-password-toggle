@@ -52,7 +52,7 @@
     "sass": "1.105.0",
     "stylelint": "16.26.1",
     "stylelint-config-twbs-bootstrap": "16.1.0",
-    "terser": "5.51.2"
+    "terser": "5.51.3"
   },
   "volta": {
     "node": "22.23.3"
