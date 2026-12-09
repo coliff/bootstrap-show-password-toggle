@@ -16,6 +16,7 @@ jobs:
   build:
     name: Build release artifact
     runs-on: ubuntu-slim
+    timeout-minutes: 10
     if: ${{ github.repository == 'coliff/bootstrap-show-password-toggle' }}
     permissions:
       contents: read
@@ -27,7 +28,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
@@ -71,6 +72,7 @@ jobs:
   publish:
     name: Publish package
     runs-on: ubuntu-slim
+    timeout-minutes: 10
     needs: build
     environment:
       name: npm
@@ -86,7 +88,7 @@ jobs:
           path: dist
 
       - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           registry-url: https://registry.npmjs.org
