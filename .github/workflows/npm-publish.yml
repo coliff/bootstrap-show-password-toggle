@@ -45,7 +45,7 @@ jobs:
           fi
 
       - name: Install dependencies
-        run: npm install --ignore-scripts --no-package-lock
+        run: npm install --ignore-scripts --no-package-lock --no-fund --no-audit
 
       - name: Run tests
         run: npm test

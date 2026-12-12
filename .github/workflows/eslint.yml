@@ -54,7 +54,7 @@ jobs:
           package-manager-cache: false
 
       - name: Install ESLint
-        run: npm install eslint@8.57.1 @microsoft/eslint-formatter-sarif@3 # zizmor: ignore[adhoc-packages] versions pinned, repo has no lockfile
+        run: npm install eslint@8.57.1 @microsoft/eslint-formatter-sarif@3 --no-fund --no-audit # zizmor: ignore[adhoc-packages] versions pinned, repo has no lockfile
 
       - name: Run ESLint
         run: npx eslint .
